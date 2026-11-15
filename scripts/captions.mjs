@@ -1,6 +1,6 @@
 /**
  * Write out/captions.md: YouTube title + description + tags, and separate
- * Instagram and TikTok captions.
+ * LinkedIn and TikTok captions.
  *
  * Three DIFFERENT texts, never the same string three times, hook front-loaded
  * in all three. No emojis, no hashtags, no em dashes.
@@ -14,10 +14,10 @@ if (LINES.length !== 6) {
   console.error(`captions: expected 6 lines in src/script.ts, found ${LINES.length}`);
   process.exit(1);
 }
-const [hook, define, good, cost] = LINES;
+const [hook, define, good, cost, brand] = LINES;
 
 const CTA_LONG = "Book a free 20 minute Business Automation Review: intelligentautomations.ca";
-const HANDLES = "Instagram and TikTok: @intelligentautomation_s";
+const HANDLES = "TikTok: @intelligentautomation_s";
 const TAGLINE = "Smarter Solutions. Better Results.";
 
 const ytTitle = YT_TITLE;
@@ -39,16 +39,19 @@ const ytDescription = [
 
 const ytTags = YT_TAGS.join(", ");
 
-const instagram = [
+// LinkedIn goes to Aran's personal profile: business owners read it, so the
+// tone is plain and professional, with the website written out (links work
+// in LinkedIn posts, unlike Instagram).
+const linkedin = [
   hook,
   "",
   `${define} ${good}`,
   "",
   cost,
   "",
-  "Free 20 minute Business Automation Review. Scan the code in the video or tap the link in bio.",
+  brand,
   "",
-  TAGLINE,
+  "If you run a local business and want to see where automation could save you time, book a free 20 minute Business Automation Review at intelligentautomations.ca",
 ].join("\n");
 
 const tiktok = [
@@ -77,9 +80,9 @@ ${ytDescription}
 
 ${ytTags}
 
-## Instagram caption
+## LinkedIn caption
 
-${instagram}
+${linkedin}
 
 ## TikTok caption
 
