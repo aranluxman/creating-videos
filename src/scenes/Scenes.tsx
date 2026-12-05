@@ -2,9 +2,8 @@ import React from "react";
 import { CLIENT_NAME } from "../script";
 import { Headline, Lockup, Rise } from "../components/Ui";
 import {
-  BrowserSite,
+  Dashboard,
   LossList,
-  MobileSite,
   QrEnd,
   Versus,
 } from "../components/Mocks";
@@ -47,44 +46,61 @@ export type Scene = {
 
 export const SCENES: Scene[] = [
   {
-    label: "Same Street",
-    highlights: ["gets the booking"],
+    label: "Same Monday",
+    highlights: ["finishes early"],
     visual: () => (
       <Versus
-        left={{ title: "Shop A", sub: "Modern site", win: true }}
-        right={{ title: "Shop B", sub: "Looks closed", win: false }}
+        left={{ title: "Shop A", sub: "One screen", win: true }}
+        right={{ title: "Shop B", sub: "Paper chaos", win: false }}
       />
     ),
   },
   {
     label: "",
-    highlights: ["two taps"],
+    highlights: ["one place"],
     visual: () => (
-      <BrowserSite
-        url="yourshop.ca"
-        brand="YOUR SHOP"
-        headline="Fast, honest auto repair"
-        button="Book a service"
+      <Dashboard
+        title="Your Shop"
+        stats={[
+          { label: "Today", value: 3960, prefix: "$" },
+          { label: "Jobs", value: 14 },
+          { label: "Ready", value: 6 },
+        ]}
+        rows={[
+          { name: "2018 Corolla, tires", status: "Ready" },
+          { name: "Silverado, brakes", status: "In bay" },
+        ]}
       />
     ),
   },
   {
-    label: "",
-    highlights: ["calls and bookings"],
+    label: "Hands Free",
+    highlights: ["numbers live"],
     visual: () => (
-      <MobileSite brand="YOUR SHOP" headline="Book in two taps" confirm="Booked: Tue 9:30 AM" />
+      <Dashboard
+        title="Job Board"
+        stats={[
+          { label: "Booked", value: 9 },
+          { label: "Texts", value: 22 },
+          { label: "Paid", value: 2150, prefix: "$" },
+        ]}
+        rows={[
+          { name: "RAV4, pickup text", status: "Sent" },
+          { name: "Invoice 1042", status: "Paid" },
+        ]}
+      />
     ),
   },
   {
     label: "The Cost",
-    highlights: ["pick someone else"],
-    visual: () => <LossList items={["Visitor left", "No call", "No booking"]} />,
+    highlights: ["fall through the gaps"],
+    visual: () => <LossList items={["Retyped details", "Lost job card", "Late invoice"]} />,
   },
   {
     label: "",
     // The lockup already shows the brand and the client on screen.
     // Highlighting them again in the caption is the duplicate-headline bug.
-    highlights: ["new website"],
+    highlights: ["custom business software"],
     visual: () => <Lockup client={CLIENT_NAME} />,
   },
   {

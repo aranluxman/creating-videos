@@ -51,19 +51,19 @@ export const SERVICES = [
 
 export const CLIENT_NAME: string = CLIENTS.pronto;
 
-export const TOPIC = "websites";
+export const TOPIC = "custom business software";
 
 /** Used by scripts/captions.mjs for the YouTube title. */
-export const TOPIC_TITLE = "Websites For Local Businesses";
+export const TOPIC_TITLE = "Custom Business Software For Local Businesses";
 
 /** Used by scripts/captions.mjs. Topic-specific so last week's angle and
  *  tags never leak into this week's post. */
-export const YT_TITLE = "Small Business Website: Why Customers Pick The Shop With The Better Site";
+export const YT_TITLE = "Custom Business Software: Why One Auto Shop Finishes Early And The Other Chases Sticky Notes";
 
 export const YT_TAGS = [
-  "small business website", "auto shop website", "website design",
-  "local business marketing", "mobile friendly website", "web design markham",
-  "ai for small business", "business automation", "intelligent automations",
+  "custom business software", "auto shop software", "shop management software",
+  "small business software", "job tracking software", "business automation",
+  "ai for small business", "custom software markham", "intelligent automations",
   "pronto automotive",
 ];
 
@@ -71,15 +71,15 @@ export const CTA_LINE =
   "Scan the code or visit intelligentautomations.ca to book your free twenty minute review.";
 
 export const SCRIPT = `
-Two auto shops, same street. One has a fast, modern website and gets the booking. The other looks closed.
+Two auto shops, same Monday. One sees every job on one screen and finishes early. The other still chases sticky notes.
 
-A real website shows your services, prices and reviews, and lets people book in two taps, right from their phone.
+Custom business software is one system built for how your shop runs: jobs, customers and invoices in one place.
 
-Good sites load fast, look great on mobile, and turn visitors into calls and bookings.
+Good software tracks every job, updates customers automatically, and shows your numbers live, so nothing gets missed.
 
-Without a real website, customers judge you before they ever call, and quietly pick someone else.
+Without custom business software, your team retypes the same details over and over, and jobs fall through the gaps.
 
-Intelligent Automations built the new website for ${CLIENT_NAME}.
+Intelligent Automations built custom business software for ${CLIENT_NAME}.
 
 ${CTA_LINE}
 `.trim();
