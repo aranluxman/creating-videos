@@ -3,31 +3,31 @@
  * Timings are measured against the real voiceover, not estimated.
  */
 export const TIMINGS_ARE_MEASURED = true;
-export const AUDIO_DURATION = 42.710;
+export const AUDIO_DURATION = 40.542;
 export const TIMINGS: { start: number; end: number }[] =
 [
   {
     "start": 0.0,
-    "end": 7.983
+    "end": 8.981
   },
   {
-    "start": 7.983,
-    "end": 15.727
+    "start": 8.981,
+    "end": 15.679
   },
   {
-    "start": 15.727,
-    "end": 23.419
+    "start": 15.679,
+    "end": 22.891
   },
   {
-    "start": 23.419,
-    "end": 31.439
+    "start": 22.891,
+    "end": 30.41
   },
   {
-    "start": 31.439,
-    "end": 36.796
+    "start": 30.41,
+    "end": 34.698
   },
   {
-    "start": 36.796,
-    "end": 42.71
+    "start": 34.698,
+    "end": 40.542
   }
 ];

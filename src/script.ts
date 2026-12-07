@@ -49,37 +49,37 @@ export const SERVICES = [
   { topic: "abandoned enquiry follow-up", visual: "ChatPhone" },
 ] as const;
 
-export const CLIENT_NAME: string = CLIENTS.pronto;
+export const CLIENT_NAME: string = CLIENTS.motive;
 
-export const TOPIC = "custom business software";
+export const TOPIC = "AI chatbots";
 
 /** Used by scripts/captions.mjs for the YouTube title. */
-export const TOPIC_TITLE = "Custom Business Software For Local Businesses";
+export const TOPIC_TITLE = "AI Chatbots For Local Businesses";
 
 /** Used by scripts/captions.mjs. Topic-specific so last week's angle and
  *  tags never leak into this week's post. */
-export const YT_TITLE = "Custom Business Software: Why One Auto Shop Finishes Early And The Other Chases Sticky Notes";
+export const YT_TITLE = "AI Chatbot For Care Providers: Why One Answers At Midnight And The Other Replies Monday";
 
 export const YT_TAGS = [
-  "custom business software", "auto shop software", "shop management software",
-  "small business software", "job tracking software", "business automation",
-  "ai for small business", "custom software markham", "intelligent automations",
-  "pronto automotive",
+  "ai chatbot", "ai chatbot for small business", "website chatbot",
+  "chatbot for clinics", "home care marketing", "appointment booking chatbot",
+  "ai for small business", "business automation", "ai chatbot markham",
+  "intelligent automations", "motive care",
 ];
 
 export const CTA_LINE =
   "Scan the code or visit intelligentautomations.ca to book your free twenty minute review.";
 
 export const SCRIPT = `
-Two auto shops, same Monday. One sees every job on one screen and finishes early. The other still chases sticky notes.
+A family asks two care providers the same question at midnight. One answers instantly and books a visit. The other replies Monday.
 
-Custom business software is one system built for how your shop runs: jobs, customers and invoices in one place.
+An AI chatbot is a helper on your website that answers questions and books appointments, day or night.
 
-Good software tracks every job, updates customers automatically, and shows your numbers live, so nothing gets missed.
+A good chatbot knows your services and hours, answers in seconds, and hands tricky questions to your team.
 
-Without custom business software, your team retypes the same details over and over, and jobs fall through the gaps.
+Without an AI chatbot, after-hours questions sit unanswered, and families book with whoever replies first.
 
-Intelligent Automations built custom business software for ${CLIENT_NAME}.
+Intelligent Automations built the AI chatbot for ${CLIENT_NAME}.
 
 ${CTA_LINE}
 `.trim();

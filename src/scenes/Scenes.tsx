@@ -2,7 +2,7 @@ import React from "react";
 import { CLIENT_NAME } from "../script";
 import { Headline, Lockup, Rise } from "../components/Ui";
 import {
-  Dashboard,
+  ChatPhone,
   LossList,
   QrEnd,
   Versus,
@@ -46,61 +46,56 @@ export type Scene = {
 
 export const SCENES: Scene[] = [
   {
-    label: "Same Monday",
-    highlights: ["finishes early"],
+    label: "After Hours",
+    highlights: ["answers instantly"],
     visual: () => (
       <Versus
-        left={{ title: "Shop A", sub: "One screen", win: true }}
-        right={{ title: "Shop B", sub: "Paper chaos", win: false }}
+        left={{ title: "Provider A", sub: "Booked 12:01 AM", win: true }}
+        right={{ title: "Provider B", sub: "No reply", win: false }}
       />
     ),
   },
   {
     label: "",
-    highlights: ["one place"],
+    highlights: ["day or night"],
     visual: () => (
-      <Dashboard
-        title="Your Shop"
-        stats={[
-          { label: "Today", value: 3960, prefix: "$" },
-          { label: "Jobs", value: 14 },
-          { label: "Ready", value: 6 },
-        ]}
-        rows={[
-          { name: "2018 Corolla, tires", status: "Ready" },
-          { name: "Silverado, brakes", status: "In bay" },
+      <ChatPhone
+        title="Your Clinic"
+        status="Online 24/7"
+        messages={[
+          { from: "user", text: "Do you do home visits?" },
+          { from: "bot", text: "Yes, every single day." },
+          { from: "user", text: "Tuesday morning?" },
+          { from: "bot", text: "Booked: Tue 10:00 AM" },
         ]}
       />
     ),
   },
   {
-    label: "Hands Free",
-    highlights: ["numbers live"],
+    label: "Smart Handoff",
+    highlights: ["in seconds"],
     visual: () => (
-      <Dashboard
-        title="Job Board"
-        stats={[
-          { label: "Booked", value: 9 },
-          { label: "Texts", value: 22 },
-          { label: "Paid", value: 2150, prefix: "$" },
-        ]}
-        rows={[
-          { name: "RAV4, pickup text", status: "Sent" },
-          { name: "Invoice 1042", status: "Paid" },
+      <ChatPhone
+        title="Your Clinic"
+        status="Replies in seconds"
+        messages={[
+          { from: "user", text: "Is my plan covered?" },
+          { from: "bot", text: "Asking our care team." },
+          { from: "bot", text: "Callback set: 9:00 AM" },
         ]}
       />
     ),
   },
   {
     label: "The Cost",
-    highlights: ["fall through the gaps"],
-    visual: () => <LossList items={["Retyped details", "Lost job card", "Late invoice"]} />,
+    highlights: ["whoever replies first"],
+    visual: () => <LossList items={["Unread message", "Lost booking", "Empty visit slot"]} />,
   },
   {
     label: "",
     // The lockup already shows the brand and the client on screen.
     // Highlighting them again in the caption is the duplicate-headline bug.
-    highlights: ["custom business software"],
+    highlights: ["AI chatbot"],
     visual: () => <Lockup client={CLIENT_NAME} />,
   },
   {
