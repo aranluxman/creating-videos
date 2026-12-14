@@ -49,37 +49,37 @@ export const SERVICES = [
   { topic: "abandoned enquiry follow-up", visual: "ChatPhone" },
 ] as const;
 
-export const CLIENT_NAME: string = CLIENTS.motive;
+export const CLIENT_NAME: string = CLIENTS.lyfestyle;
 
-export const TOPIC = "AI chatbots";
+export const TOPIC = "review collection";
 
 /** Used by scripts/captions.mjs for the YouTube title. */
-export const TOPIC_TITLE = "AI Chatbots For Local Businesses";
+export const TOPIC_TITLE = "Review Collection For Local Businesses";
 
 /** Used by scripts/captions.mjs. Topic-specific so last week's angle and
  *  tags never leak into this week's post. */
-export const YT_TITLE = "AI Chatbot For Care Providers: Why One Answers At Midnight And The Other Replies Monday";
+export const YT_TITLE = "Get More Google Reviews: Why One Gym Gets Five Stars And The Other Gets Nothing";
 
 export const YT_TAGS = [
-  "ai chatbot", "ai chatbot for small business", "website chatbot",
-  "chatbot for clinics", "home care marketing", "appointment booking chatbot",
-  "ai for small business", "business automation", "ai chatbot markham",
-  "intelligent automations", "motive care",
+  "get more google reviews", "review collection", "google reviews for small business",
+  "review request text", "gym marketing", "online reviews",
+  "reputation management", "ai for small business", "business automation",
+  "intelligent automations", "lyfestyle athletics",
 ];
 
 export const CTA_LINE =
   "Scan the code or visit intelligentautomations.ca to book your free twenty minute review.";
 
 export const SCRIPT = `
-A family asks two care providers the same question at midnight. One answers instantly and books a visit. The other replies Monday.
+Two gyms finish the same great class. One sends a review link that night and gets five stars. The other gets nothing.
 
-An AI chatbot is a helper on your website that answers questions and books appointments, day or night.
+Review collection texts each happy customer a simple link to leave a Google review, right after their visit.
 
-A good chatbot knows your services and hours, answers in seconds, and hands tricky questions to your team.
+A good setup asks at the right moment, makes it one tap, and reminds anyone who forgets.
 
-Without an AI chatbot, after-hours questions sit unanswered, and families book with whoever replies first.
+Without review collection, your happiest customers stay quiet, and new people choose the business with more stars.
 
-Intelligent Automations built the AI chatbot for ${CLIENT_NAME}.
+Intelligent Automations builds AI tools for local businesses like ${CLIENT_NAME}.
 
 ${CTA_LINE}
 `.trim();
