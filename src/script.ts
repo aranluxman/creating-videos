@@ -49,37 +49,37 @@ export const SERVICES = [
   { topic: "abandoned enquiry follow-up", visual: "ChatPhone" },
 ] as const;
 
-export const CLIENT_NAME: string = CLIENTS.lyfestyle;
+export const CLIENT_NAME: string = CLIENTS.motive;
 
-export const TOPIC = "review collection";
+export const TOPIC = "AI chatbots";
 
 /** Used by scripts/captions.mjs for the YouTube title. */
-export const TOPIC_TITLE = "Review Collection For Local Businesses";
+export const TOPIC_TITLE = "AI Chatbots For Local Businesses";
 
 /** Used by scripts/captions.mjs. Topic-specific so last week's angle and
  *  tags never leak into this week's post. */
-export const YT_TITLE = "Get More Google Reviews: Why One Gym Gets Five Stars And The Other Gets Nothing";
+export const YT_TITLE = "AI Chatbot For Small Business: Why One Clinic Books At Midnight And The Other Waits Till Monday";
 
 export const YT_TAGS = [
-  "get more google reviews", "review collection", "google reviews for small business",
-  "review request text", "gym marketing", "online reviews",
-  "reputation management", "ai for small business", "business automation",
-  "intelligent automations", "lyfestyle athletics",
+  "ai chatbot for small business", "ai chatbots", "website chatbot",
+  "chatbot for clinics", "24/7 customer service", "online booking",
+  "healthcare marketing", "ai for small business", "business automation",
+  "intelligent automations", "motive care",
 ];
 
 export const CTA_LINE =
   "Scan the code or visit intelligentautomations.ca to book your free twenty minute review.";
 
 export const SCRIPT = `
-Two gyms finish the same great class. One sends a review link that night and gets five stars. The other gets nothing.
+Two clinics get the same website question at midnight. One chatbot answers and books a visit. The other waits until Monday.
 
-Review collection texts each happy customer a simple link to leave a Google review, right after their visit.
+An AI chatbot lives on your website and answers customer questions in seconds, day or night, using your hours and prices.
 
-A good setup asks at the right moment, makes it one tap, and reminds anyone who forgets.
+A good setup answers clearly, books appointments into your calendar, and hands tricky questions to your team.
 
-Without review collection, your happiest customers stay quiet, and new people choose the business with more stars.
+Without an AI chatbot, late night visitors leave with no answer, and book with whoever replied first.
 
-Intelligent Automations builds AI tools for local businesses like ${CLIENT_NAME}.
+Intelligent Automations built the AI chatbot for ${CLIENT_NAME}.
 
 ${CTA_LINE}
 `.trim();

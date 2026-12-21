@@ -5,7 +5,6 @@ import {
   ChatPhone,
   LossList,
   QrEnd,
-  ReviewStars,
   Versus,
 } from "../components/Mocks";
 
@@ -47,53 +46,57 @@ export type Scene = {
 
 export const SCENES: Scene[] = [
   {
-    label: "Same Class",
-    highlights: ["five stars"],
+    label: "Same Question",
+    highlights: ["books a visit"],
     visual: () => (
       <Versus
-        left={{ title: "Gym A", sub: "5 new stars", win: true }}
-        right={{ title: "Gym B", sub: "No reviews", win: false }}
+        left={{ title: "Clinic A", sub: "Booked 12:03 AM", win: true }}
+        right={{ title: "Clinic B", sub: "Unread", win: false }}
       />
     ),
   },
   {
-    label: "After Class",
-    highlights: ["Google review"],
+    label: "Instant Answers",
+    highlights: ["in seconds"],
     visual: () => (
       <ChatPhone
-        title="Your Gym"
-        status="Sent 7:02 PM"
+        title="Your Clinic"
+        status="Online 11:58 PM"
         messages={[
-          { from: "bot", text: "Thanks for coming in today, Sam!" },
-          { from: "bot", text: "Got 10 seconds? Rate us here." },
-          { from: "user", text: "Done. Loved it!" },
+          { from: "user", text: "Are you open Saturday?" },
+          { from: "bot", text: "Yes, 9 AM to 2 PM." },
+          { from: "user", text: "How much is a first visit?" },
+          { from: "bot", text: "$85. Want me to book one?" },
         ]}
       />
     ),
   },
   {
-    label: "Easy Ask",
-    highlights: ["one tap"],
+    label: "Auto Booking",
+    highlights: ["books appointments"],
     visual: () => (
-      <ReviewStars
-        business="Your Gym"
-        ask="Loved today's class? Tap a star"
-        from={41}
-        to={118}
-        rating="4.9"
+      <ChatPhone
+        title="Your Clinic"
+        status="Booking assistant"
+        messages={[
+          { from: "user", text: "Can I come in Thursday?" },
+          { from: "bot", text: "Thu 2:00 PM is open. Book it?" },
+          { from: "user", text: "Yes please" },
+          { from: "bot", text: "Booked: Thu 2:00 PM" },
+        ]}
       />
     ),
   },
   {
     label: "The Cost",
-    highlights: ["more stars"],
-    visual: () => <LossList items={["Quiet fans", "Fewer stars", "Lost sign-ups"]} />,
+    highlights: ["no answer"],
+    visual: () => <LossList items={["No reply", "Visitor leaves", "Lost booking"]} />,
   },
   {
     label: "",
     // The lockup already shows the brand and the client on screen.
     // Highlighting them again in the caption is the duplicate-headline bug.
-    highlights: ["AI tools"],
+    highlights: ["AI chatbot"],
     visual: () => <Lockup client={CLIENT_NAME} />,
   },
   {
