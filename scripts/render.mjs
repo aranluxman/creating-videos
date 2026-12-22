@@ -1,58 +1,55 @@
 /**
- * Render the composition in chunks and concat.
- *
- * This container has 2 cores. A single full-length render at default
- * concurrency gets OOM-killed part way through and leaves a truncated mp4
- * that still looks like a success. Chunks of ~400 frames at concurrency 1
- * complete reliably and fail loudly.
- *
- * Video only (--muted). Audio is muxed separately in scripts/mux.sh so the
- * offset is explicit and measurable.
+ * node scripts/render.mjs stills   one still per shot + out/contact-sheet.png
+ * node scripts/render.mjs video    out/FINAL.mp4 (audio included)
+ * Bundles once, so stills take seconds.
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import { AUDIO_DURATION, TIMINGS_ARE_MEASURED } from "../src/captions.ts";
+import os from "node:os";
+import path from "node:path";
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+import { LINES } from "../src/episode.ts";
 
-const FPS = 30;
-const CHUNK = 400;
-const TAIL = 0.6;
+const mode = process.argv[2];
+const timing = JSON.parse(fs.readFileSync("src/timing.json", "utf8"));
+const chromiumOptions = { gl: "swangle" };
+const sys = "/opt/pw-browsers/chromium";
+const browserExecutable = process.env.CHROME_PATH ?? (fs.existsSync(sys) && fs.statSync(sys).isFile() ? sys : undefined);
+const cores = Math.max(1, Math.min(4, os.availableParallelism() - 1));
 
-if (!TIMINGS_ARE_MEASURED) {
-  console.error("render: captions.ts still holds estimated timings. Run align first.");
-  process.exit(1);
+const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+const puppeteerInstance = await openBrowser("chrome", { chromiumOptions, browserExecutable });
+const common = { serveUrl, puppeteerInstance, chromiumOptions, browserExecutable };
+const composition = await selectComposition({ ...common, id: "IAVideo" });
+
+if (mode === "stills") {
+  fs.rmSync("out/stills", { recursive: true, force: true });
+  fs.mkdirSync("out/stills", { recursive: true });
+  const frames = [0];
+  timing.lines.forEach((l, i) => {
+    const n = Math.max(1, LINES[i].shots.length);
+    for (let k = 0; k < n; k++) frames.push(Math.round((l.start + ((k + 0.6) * (l.end - l.start)) / n) * composition.fps));
+  });
+  let next = 0;
+  await Promise.all(Array.from({ length: cores }, async () => {
+    while (next < frames.length) {
+      const i = next++;
+      await renderStill({ ...common, composition, frame: frames[i], output: `out/stills/${String(i).padStart(2, "0")}.png` });
+    }
+  }));
+  const cols = 5;
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", "out/stills/%02d.png", "-vf",
+    `scale=400:-1,tile=${cols}x${Math.ceil(frames.length / cols)}:padding=8:color=0x555555`, "-frames:v", "1", "out/contact-sheet.png"]);
+  console.log(`stills: ${frames.length} -> out/contact-sheet.png`);
+} else {
+  let shown = 0;
+  await renderMedia({ ...common, composition, codec: "h264", crf: 17, audioCodec: "aac", concurrency: cores,
+    outputLocation: "out/FINAL.mp4",
+    onProgress: ({ progress }) => { if (progress >= shown + 0.25) { shown = progress; console.log(`render: ${Math.round(progress * 100)}%`); } } });
+  // Smaller copy for uploading.
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", "out/FINAL.mp4", "-c:v", "libx264", "-preset", "fast", "-crf", "22",
+    "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "copy", "out/upload.mp4"]);
 }
-
-const totalFrames = Math.round((AUDIO_DURATION + TAIL) * FPS);
-fs.rmSync("out/chunks", { recursive: true, force: true });
-fs.mkdirSync("out/chunks", { recursive: true });
-
-const parts = [];
-for (let start = 0; start < totalFrames; start += CHUNK) {
-  const end = Math.min(start + CHUNK - 1, totalFrames - 1);
-  const file = `out/chunks/part-${String(parts.length).padStart(3, "0")}.mp4`;
-  console.log(`render: frames ${start}-${end} -> ${file}`);
-  execFileSync(
-    "npx",
-    ["remotion", "render", "src/index.ts", "IAVideo", file,
-     "--frames", `${start}-${end}`, "--muted", "--concurrency", "1",
-     "--log", "error"],
-    { stdio: "inherit" }
-  );
-  if (!fs.existsSync(file) || fs.statSync(file).size < 1000) {
-    console.error(`render: ${file} is missing or empty. Chunk failed.`);
-    process.exit(1);
-  }
-  parts.push(file);
-}
-
-fs.writeFileSync(
-  "out/chunks/list.txt",
-  parts.map((p) => `file '${p.replace("out/chunks/", "")}'`).join("\n") + "\n"
-);
-execFileSync(
-  "ffmpeg",
-  ["-y", "-v", "error", "-f", "concat", "-safe", "0",
-   "-i", "out/chunks/list.txt", "-c", "copy", "out/video.mp4"],
-  { stdio: "inherit" }
-);
-console.log(`render: ${parts.length} chunks -> out/video.mp4 (${totalFrames} frames)`);
+await puppeteerInstance.close({ silent: true });
+process.exit(0);

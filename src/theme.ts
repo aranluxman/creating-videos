@@ -18,11 +18,6 @@ export const VIDEO = {
   width: 1080,
   height: 1920,
   fps: 30,
-} as const;
-
-/** Safe area: TikTok and Instagram overlay UI on the outer edges. */
-export const SAFE = {
-  top: 260,
-  bottom: 300,
-  side: 90,
+  /** seconds held after the last word */
+  tail: 0.8,
 } as const;
