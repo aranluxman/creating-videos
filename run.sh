@@ -1,60 +1,24 @@
 #!/usr/bin/env bash
+# Weekly "3 new AI tools" video. Stops at the first failure and names the step.
 #
-# Intelligent Automations weekly video pipeline.
+#   bash run.sh stills   media + voice + a contact sheet to LOOK AT (about 20 s)
+#   bash run.sh          everything, ending in out/upload.mp4
 #
-# Runs every step in order and STOPS AT THE FIRST FAILURE, naming the step.
-# A step that half-worked is treated as a failure. Nothing is published.
-#
-#   bash run.sh              full run, reuses an existing voiceover
-#   FORCE_TTS=1 bash run.sh  regenerate the voiceover too
-#
+# The voice is reused while the script is unchanged, so re-running is free.
+# Nothing here publishes anything. Posting goes straight to Buffer (README.md).
 set -uo pipefail
 cd "$(dirname "$0")"
+N="node --experimental-strip-types --no-warnings"
+step () { echo "=== $1"; shift; "$@" || { echo "PIPELINE FAILED: $*"; exit 1; }; }
 
-STEP=""
-step () { STEP="$1"; echo ""; echo "=== $1"; }
-fail () { echo ""; echo "PIPELINE FAILED at step: ${STEP}"; echo "reason: $1"; exit 1; }
-run  () { "$@" || fail "command failed: $*"; }
-
-NODE="node --experimental-strip-types --no-warnings"
-
-step "1/8 preflight"
-command -v ffmpeg  >/dev/null || fail "ffmpeg is not installed"
-command -v ffprobe >/dev/null || fail "ffprobe is not installed"
-command -v python3 >/dev/null || fail "python3 is not installed"
-[ -d node_modules ] || fail "node_modules missing. Run: npm install"
-[ -f .env ] || fail ".env missing. Copy .env.example to .env and add the ElevenLabs key."
-grep -q "^ELEVENLABS_API_KEY=sk_" .env || fail ".env has no usable ELEVENLABS_API_KEY"
-echo "preflight OK"
-
-step "2/8 typecheck"
-run npx tsc --noEmit
-
-step "3/8 voiceover (ElevenLabs, one continuous take)"
-run $NODE scripts/tts.mjs
-
-step "4/8 verify the voiceover is real audio"
-run bash scripts/verify_audio.sh public/voiceover.mp3
-
-step "5/8 align captions to the measured audio"
-run python3 scripts/align.py public/voiceover.mp3
-
-step "6/8 render (chunked, video only)"
-run $NODE scripts/render.mjs
-
-step "7/8 mux narration, then prove it is in the file"
-run bash scripts/mux.sh
-run bash scripts/verify_mux.sh out/FINAL.mp4
-run bash scripts/verify_mux.sh out/upload.mp4
-
-step "8/8 stills, contact sheet, and per-platform captions"
-run $NODE scripts/stills.mjs
-run $NODE scripts/captions.mjs
-
-echo ""
-echo "=== DONE"
-ls -lh out/FINAL.mp4 out/upload.mp4 out/captions.md out/contact-sheet.png
-echo ""
-echo "LOOK AT out/contact-sheet.png BEFORE SHIPPING. Every layout bug this"
-echo "pipeline has ever had passed typecheck and was visible in one frame."
-echo "Nothing has been published. Upload is manual."
+[ -d node_modules ] || { echo "PIPELINE FAILED: run npm install first"; exit 1; }
+step "media"     $N scripts/media.mjs
+step "voiceover" $N scripts/tts.mjs
+step "voice check" bash scripts/verify_audio.sh public/voiceover.mp3
+step "typecheck" npx tsc --noEmit
+step "stills"    $N scripts/render.mjs stills
+[ "${1:-}" = "stills" ] && exit 0
+step "render"    $N scripts/render.mjs video
+step "audio check" bash scripts/verify_mux.sh out/upload.mp4
+step "captions"  $N scripts/captions.mjs
+ls -lh out/FINAL.mp4 out/upload.mp4
