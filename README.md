@@ -1,7 +1,7 @@
 # 3 new AI tools, weekly
 
 A 40 second vertical video about three newly launched AI tools, posted to
-YouTube, TikTok and LinkedIn through Buffer.
+every channel connected in Buffer.
 
 - `src/episode.ts` is the only file that changes each week. Its header has the rules.
 - `src/Video.tsx` is the design.

@@ -22,15 +22,17 @@ and notify the owner with the step and the exact reason.
      episode is already there, stop.
    - `upload_asset` with `file` (name and exact size of `out/upload.mp4`), then
      one PUT of the file to the URL it returns. Wait until the asset is ready.
-   - `create_post` once per channel, `mode: addToQueue`,
+   - `list_channels`, then `create_post` once for EVERY connected channel, `mode: addToQueue`,
      `schedulingType: automatic`, not a draft:
      - YouTube: text `out/youtube.txt`, title `out/yt_title.txt`, type `short`,
        categoryId `28`, `isAiGenerated: true`, not made for kids.
+     - Instagram: text `out/instagram.txt`, type `reel`, `shouldShareToFeed: true`,
+       `isAiGenerated: true`.
      - TikTok: text `out/tiktok.txt`, `isAiGenerated: true`.
      - LinkedIn: text `out/linkedin.txt`.
    - If a call errors or times out, check `list_posts` before trying again, so
      nothing is posted twice.
-   - Confirm all three with `list_posts` and note their status and due times.
+   - Confirm every post with `list_posts` and note their status and due times.
 7. **Record.** Add the date and the 3 tools to `HISTORY.md`, commit it with
    `src/episode.ts` and `src/timing.json`, and push.
 8. **Report.** Tools and source links, length, each post's status and time, and
