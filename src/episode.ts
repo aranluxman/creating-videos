@@ -22,73 +22,72 @@ export type Shot = { media: string; fit: "wide" | "tall"; focus?: string };
 export type Tool = { name: string; maker: string; what: string; source: string };
 export type Line = { text: string; tool?: number; tag?: string; shots: Shot[] };
 
-export const DATE = "2026-12-22";
+export const DATE = "2026-12-23";
 
 export const TOOLS: Tool[] = [
-  { name: "Skydive", maker: "OpenAI", what: "Runs your computer", source: "https://openai.com/index/meet-skydive/" },
-  { name: "Cora", maker: "Canva", what: "Builds whole designs", source: "https://www.canva.com/newsroom/news/cora-ai-creative-partner/" },
-  { name: "Nano Banana 3", maker: "Google", what: "Edits one part of a photo", source: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" },
+  { name: "Gemini agent", maker: "Google", what: "Runs everyday errands", source: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" },
+  { name: "Claude widgets", maker: "Anthropic", what: "Builds phone widgets", source: "https://claude.com/resources/articles/make-widgets" },
+  { name: "Anime Studio", maker: "Higgsfield", what: "Turns ideas into anime", source: "https://higgsfield.ai/blog/meet-higgsfield-anime-studio" },
 ];
 
-const OAI = "https://images.ctfassets.net/kftzwdyauwt9";
-const CANVA = "https://content-management-files.canva.com";
 const GOOG = "https://storage.googleapis.com/gweb-uniblog-publish-prod";
-const DEEP = "https://storage.googleapis.com/deepmind-media/DeepMind.com/Models/nano-banana";
+const CLAUDE = "https://assets.claude.com";
+const HIGGS = "https://cdn.sanity.io/images/s479xw3z/production";
 
 /** file name in public/media -> official URL */
 export const MEDIA: Record<string, string> = {
-  "sky-title.png": `${OAI}/3nO9UUgF4wZS0OWi3bj9fo/201299a2a5acfc8df6137929aa2bcef3/Skydive_Thumbnail_16x9__1_.png?w=1920&fm=png`,
-  "sky-open.png": `${OAI}/2LaaQFnFdEFT1Zd8U65sKK/8fed9d66c4e8fb2bf42c392b73e89992/skydive-chatgpt-entry-point.png?w=1920&fm=png`,
-  "sky-dock.png": `${OAI}/5ON8TpNvUDmxxaoyZikbxL/83fc5ad49b8283ebe1a28876ed9550f6/skydive-macos-dock-hover.png?w=1920&fm=png`,
-  "cora-hello.png": `${CANVA}/89405065-248b-4c9c-ba97-747cc08d3bfb/Newsroom_Thumnail.png?resize-width=1680`,
-  "cora-deck.png": `${CANVA}/0dfa3e24-0065-41f5-b852-7efeb51ac366/04BrandfromURL.png?resize-width=1680`,
-  "cora-templates.png": `${CANVA}/2c30fcd4-f904-4eda-b097-a927d83923b7/03CreatorMadeTemplates.png?resize-width=1680`,
-  "nano-frog.png": `${DEEP}/drag/assets/poster-ede8eacb.webp`,
-  "nano-edit.mp4": `${GOOG}/original_videos/nano-banana____precision-editing__fashion-shoot-image-comparison-3840x21_L3H1Cr5.mp4`,
-  "nano-can.mp4": `${GOOG}/original_videos/nano-banana____live-text-editing__silver-soda-can-text-3840x2160_1.mp4`,
+  "gem-logo.png": `${GOOG}/images/video_6450_wagtailvideo-gynqhcgb.width-1400.format-webp.webp`,
+  "gem-live.mp4": `${GOOG}/original_videos/vega_blog_inline3_261213a_blog.mp4`,
+  "gem-tasks.mp4": `${GOOG}/original_videos/vega_blog_inline2_261212d_blog.mp4`,
+  "claude-phone.png": `${CLAUDE}/93434662a47d12f8b6b07c07d7fc98f1f927b103.png?w=1920`,
+  "claude-launch.png": `${CLAUDE}/d59303d32b068d976bb3d9bd6a467a9c04f0181f.png?w=1920`,
+  "claude-score.png": `${CLAUDE}/e798cfda6d2a71ef111718b7ba58912e3f03323a.png?w=1920`,
+  "anime-yoyo.png": `${HIGGS}/6183ee2a1d4c987704ca1d12a94e2708184f7396-5760x3240.jpg?w=1920`,
+  "anime-sword.png": `${HIGGS}/2b44a4ba7031a8ccb089e54e4c823060be95227b-5760x3240.jpg?w=1920`,
+  "anime-game.mp4": "https://static.higgsfield.ai/anime-studio-intro/mcp/mcp-episode-v3.mp4",
 };
 
 export const LINES: Line[] = [
   {
-    text: "Three|3 new AI tools just launched, and one can use your computer for you.",
+    text: "Three|3 new AI tools just launched, and one can even phone a store for you.",
     shots: [],
   },
   {
-    text: "One. Skydive, from OpenAI. Tell ChatGPT what you want, and it clicks and types for you, live.",
+    text: "One. The new Gemini agent, from Google. It checks your inbox, drafts replies, and can call local businesses for you.",
     tool: 0,
     shots: [
-      { media: "sky-title.png", fit: "wide" },
-      { media: "sky-open.png", fit: "tall", focus: "62% 50%" },
-      { media: "sky-dock.png", fit: "tall", focus: "46% 50%" },
+      { media: "gem-logo.png", fit: "tall", focus: "50% 50%" },
+      { media: "gem-live.mp4", fit: "tall", focus: "50% 50%" },
+      { media: "gem-tasks.mp4", fit: "tall", focus: "50% 50%" },
     ],
   },
   {
-    text: "It's on Mac and Windows, and Plus users get one free hour a week until January second.|2.",
+    text: "It's free for adults in four|4 countries, including Canada, and it asks before sending any message.",
     tool: 0,
-    tag: "Mac + Windows",
+    tag: "Free",
     shots: [
-      { media: "sky-dock.png", fit: "wide" },
-      { media: "sky-open.png", fit: "wide" },
+      { media: "gem-tasks.mp4", fit: "wide" },
+      { media: "gem-logo.png", fit: "wide" },
     ],
   },
   {
-    text: "Two. Cora, from Canva. Describe an idea, and it builds a whole editable project, even on the free plan.",
+    text: "Two. Claude widgets, from Anthropic. Describe a widget for your phone, and Claude builds it. It's in beta on paid plans.",
     tool: 1,
-    tag: "Free plan",
+    tag: "Paid beta",
     shots: [
-      { media: "cora-hello.png", fit: "tall", focus: "50% 50%" },
-      { media: "cora-templates.png", fit: "tall", focus: "45% 50%" },
-      { media: "cora-deck.png", fit: "wide" },
+      { media: "claude-phone.png", fit: "wide" },
+      { media: "claude-score.png", fit: "tall", focus: "50% 50%" },
+      { media: "claude-launch.png", fit: "wide" },
     ],
   },
   {
-    text: "Three. Nano Banana Three,|3, from Google. Change one thing in a photo, and the rest stays put. Try it in the Gemini app.",
+    text: "Three. Anime Studio, from Higgsfield. Turn a script or an idea into anime scenes up to forty-five|45 seconds long, on any paid plan.",
     tool: 2,
-    tag: "Gemini app",
+    tag: "Paid plans",
     shots: [
-      { media: "nano-frog.png", fit: "tall", focus: "40% 50%" },
-      { media: "nano-edit.mp4", fit: "tall", focus: "100% 45%" },
-      { media: "nano-can.mp4", fit: "tall", focus: "50% 50%" },
+      { media: "anime-yoyo.png", fit: "tall", focus: "60% 40%" },
+      { media: "anime-game.mp4", fit: "wide" },
+      { media: "anime-sword.png", fit: "tall", focus: "70% 50%" },
     ],
   },
   {
@@ -98,15 +97,15 @@ export const LINES: Line[] = [
 ];
 
 export const HOOK_TITLE = "3 new\nAI tools";
-export const HOOK_MEDIA = ["sky-title.png", "cora-hello.png", "nano-frog.png"];
+export const HOOK_MEDIA = ["gem-logo.png", "claude-phone.png", "anime-yoyo.png"];
 
-export const YT_TITLE = "3 New AI Tools You Can Try Now: Skydive, Canva Cora, Nano Banana 3";
+export const YT_TITLE = "3 New AI Tools You Can Try Now: Gemini Agent, Claude Widgets, Anime Studio";
 
 /** One sentence per tool, used in all captions. Same sourcing rule. */
 export const BLURBS = [
-  "Skydive (OpenAI): tell ChatGPT what you want by voice or text and it works your computer for you. On Mac and Windows. Plus users get a free hour a week until January 2, and availability varies by region.",
-  "Cora (Canva): describe an idea and it builds the whole project inside Canva, fully editable. Available on Free, Pro and Business.",
-  "Nano Banana 3 (Google): change one object in a photo while the rest stays the same. Try it in the Gemini app.",
+  "Gemini agent (Google): checks your inbox and calendar, drafts replies, compares prices and can call local businesses for you. Free for adults in Canada, the U.S., Australia and South Korea. Usage limits apply, and features vary by country.",
+  "Claude widgets (Anthropic): describe a phone widget and Claude builds it for your home screen. In beta on Pro, Max and Ultra plans, on iOS 26.4 or later and Android 12 or later.",
+  "Anime Studio (Higgsfield): turn a script, manga or idea into anime scenes up to 45 seconds long. Included on all paid Higgsfield plans, and each video uses credits.",
 ];
 
 export const spoken = (t: string) => t.replace(/(\S+)\|(\S+)/g, "$1");
