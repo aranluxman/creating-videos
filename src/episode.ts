@@ -22,72 +22,75 @@ export type Shot = { media: string; fit: "wide" | "tall"; focus?: string };
 export type Tool = { name: string; maker: string; what: string; source: string };
 export type Line = { text: string; tool?: number; tag?: string; shots: Shot[] };
 
-export const DATE = "2026-12-23";
+export const DATE = "2026-12-24";
 
 export const TOOLS: Tool[] = [
-  { name: "Gemini agent", maker: "Google", what: "Runs everyday errands", source: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" },
-  { name: "Claude widgets", maker: "Anthropic", what: "Builds phone widgets", source: "https://claude.com/resources/articles/make-widgets" },
-  { name: "Anime Studio", maker: "Higgsfield", what: "Turns ideas into anime", source: "https://higgsfield.ai/blog/meet-higgsfield-anime-studio" },
+  { name: "GPT-Live-1.2", maker: "OpenAI", what: "Lets ChatGPT see live", source: "https://openai.com/index/introducing-gpt-live-1-2/" },
+  { name: "Notetaker", maker: "Willow", what: "Writes meeting notes", source: "https://willowvoice.com/features/notetaker" },
+  { name: "Kling 4.5", maker: "Kling AI", what: "Makes video with sound", source: "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" },
 ];
 
-const GOOG = "https://storage.googleapis.com/gweb-uniblog-publish-prod";
-const CLAUDE = "https://assets.claude.com";
-const HIGGS = "https://cdn.sanity.io/images/s479xw3z/production";
+const OAI = "https://images.ctfassets.net/kftzwdyauwt9";
+const WILLOW = "https://framerusercontent.com/images";
 
 /** file name in public/media -> official URL */
 export const MEDIA: Record<string, string> = {
-  "gem-logo.png": `${GOOG}/images/video_6450_wagtailvideo-gynqhcgb.width-1400.format-webp.webp`,
-  "gem-live.mp4": `${GOOG}/original_videos/vega_blog_inline3_261213a_blog.mp4`,
-  "gem-tasks.mp4": `${GOOG}/original_videos/vega_blog_inline2_261212d_blog.mp4`,
-  "claude-phone.png": `${CLAUDE}/93434662a47d12f8b6b07c07d7fc98f1f927b103.png?w=1920`,
-  "claude-launch.png": `${CLAUDE}/d59303d32b068d976bb3d9bd6a467a9c04f0181f.png?w=1920`,
-  "claude-score.png": `${CLAUDE}/e798cfda6d2a71ef111718b7ba58912e3f03323a.png?w=1920`,
-  "anime-yoyo.png": `${HIGGS}/6183ee2a1d4c987704ca1d12a94e2708184f7396-5760x3240.jpg?w=1920`,
-  "anime-sword.png": `${HIGGS}/2b44a4ba7031a8ccb089e54e4c823060be95227b-5760x3240.jpg?w=1920`,
-  "anime-game.mp4": "https://static.higgsfield.ai/anime-studio-intro/mcp/mcp-episode-v3.mp4",
+  "live-pancake.png": `${OAI}/4osVKegR4nNkF1FddAabQr/168a49dd286d8ea36f1b4c1c82117901/chatgpt-live-video-pancake-mix-poster.png?w=1920&q=80`,
+  "live-menu.png": `${OAI}/7gcpDWPl04xCXLSilyB2qD/83c4f73701f6114731d7d64e1d8af470/chatgpt-live-video-menu-translation-poster.png?w=1920&q=80`,
+  "live-share.png": `${OAI}/61CA0V3ADvoQf4I4AAfsbs/ec73e2daac47d1b7a392acea548fca82/chatgpt-voice-screen-sharing.png?w=1920&q=80`,
+  "willow-detect.png": `${WILLOW}/WBm7XnWpfwUfHEHjbN15AIZo.png`,
+  "willow-transcript.png": `${WILLOW}/WU2JxKoIgHtW8aV7saTEVIilw.png`,
+  "willow-ask.png": `${WILLOW}/OogRunMxPBxGo0iBoJ09iROxvI.png`,
+  "willow-summary.png": `${WILLOW}/Z0u7wTbzFJSuzR7yp0q9ac75Gk.png`,
+  "kling-cat.mp4": "https://static--17.klingai-cdn-aws.com/kling-blog/presigned_url/b44903b9-cde5-4ef4-93ad-e4b4e696ae36_kling_20261212_%E8%A7%86%E9%A2%91__MASTER__3_4689_0.mp4",
+  "kling-dragons.mp4": "https://static--67.klingai-cdn-aws.com/kling-blog/presigned_url/836811c0-01c3-4c53-89ef-7d933f0463d8_%E5%8F%8C%E9%BE%99%E6%96%97%E4%BA%89.mp4",
+  "kling-domino.mp4": "https://static-64.klingai-cdn-aws.com/kling-blog/presigned_url/3ca6be0e-e6ee-4b91-ae53-23c2eca67f1d_%E5%A4%9A%E7%B1%B3%E8%AF%BA%E9%AA%A8%E7%89%8C1080p.mp4",
 };
 
 export const LINES: Line[] = [
   {
-    text: "Three|3 new AI tools just launched, and one can even phone a store for you.",
+    text: "Three|3 new AI tools just launched, and one lets ChatGPT see what you see.",
     shots: [],
   },
   {
-    text: "One. The new Gemini agent, from Google. It checks your inbox, drafts replies, and can call local businesses for you.",
+    text: "One. GPT-Live one-point-two,|1.2, from OpenAI. Point your camera at something, and ChatGPT talks you through it live.",
     tool: 0,
     shots: [
-      { media: "gem-logo.png", fit: "tall", focus: "50% 50%" },
-      { media: "gem-live.mp4", fit: "tall", focus: "50% 50%" },
-      { media: "gem-tasks.mp4", fit: "tall", focus: "50% 50%" },
+      { media: "live-pancake.png", fit: "tall", focus: "50% 50%" },
+      { media: "live-share.png", fit: "wide" },
+      { media: "live-menu.png", fit: "tall", focus: "50% 50%" },
     ],
   },
   {
-    text: "It's free for adults in four|4 countries, including Canada, and it asks before sending any message.",
+    text: "It can guide a recipe or translate a menu. Live video needs a Plus plan or higher.",
     tool: 0,
-    tag: "Free",
-    shots: [
-      { media: "gem-tasks.mp4", fit: "wide" },
-      { media: "gem-logo.png", fit: "wide" },
-    ],
-  },
-  {
-    text: "Two. Claude widgets, from Anthropic. Describe a widget for your phone, and Claude builds it. It's in beta on paid plans.",
-    tool: 1,
-    tag: "Paid beta",
-    shots: [
-      { media: "claude-phone.png", fit: "wide" },
-      { media: "claude-score.png", fit: "tall", focus: "50% 50%" },
-      { media: "claude-launch.png", fit: "wide" },
-    ],
-  },
-  {
-    text: "Three. Anime Studio, from Higgsfield. Turn a script or an idea into anime scenes up to forty-five|45 seconds long, on any paid plan.",
-    tool: 2,
     tag: "Paid plans",
     shots: [
-      { media: "anime-yoyo.png", fit: "tall", focus: "60% 40%" },
-      { media: "anime-game.mp4", fit: "wide" },
-      { media: "anime-sword.png", fit: "tall", focus: "70% 50%" },
+      { media: "live-pancake.png", fit: "tall", focus: "50% 85%" },
+      { media: "live-menu.png", fit: "tall", focus: "50% 85%" },
+      { media: "live-share.png", fit: "wide" },
+    ],
+  },
+  {
+    text: "Two. Notetaker, from Willow. It writes up your meetings without a bot joining the call. It's on Mac, with a limited free plan.",
+    tool: 1,
+    tag: "Free plan",
+    shots: [
+      { media: "willow-detect.png", fit: "tall", focus: "50% 100%" },
+      { media: "willow-transcript.png", fit: "tall", focus: "50% 50%" },
+      { media: "willow-ask.png", fit: "tall", focus: "50% 100%" },
+      { media: "willow-summary.png", fit: "wide" },
+    ],
+  },
+  {
+    text: "Three. Kling four-point-five,|4.5, from Kling AI. Describe a scene and get up to forty-five|45 seconds of video with sound. It's a preview for subscribers.",
+    tool: 2,
+    tag: "Paid preview",
+    shots: [
+      { media: "kling-cat.mp4", fit: "wide" },
+      { media: "kling-dragons.mp4", fit: "wide" },
+      { media: "kling-domino.mp4", fit: "tall", focus: "60% 50%" },
+      { media: "kling-cat.mp4", fit: "tall", focus: "60% 50%" },
     ],
   },
   {
@@ -97,15 +100,15 @@ export const LINES: Line[] = [
 ];
 
 export const HOOK_TITLE = "3 new\nAI tools";
-export const HOOK_MEDIA = ["gem-logo.png", "claude-phone.png", "anime-yoyo.png"];
+export const HOOK_MEDIA = ["live-share.png", "willow-summary.png", "kling-cat.mp4"];
 
-export const YT_TITLE = "3 New AI Tools You Can Try Now: Gemini Agent, Claude Widgets, Anime Studio";
+export const YT_TITLE = "3 New AI Tools You Can Try Now: GPT-Live-1.2, Willow Notetaker, Kling 4.5 Preview";
 
 /** One sentence per tool, used in all captions. Same sourcing rule. */
 export const BLURBS = [
-  "Gemini agent (Google): checks your inbox and calendar, drafts replies, compares prices and can call local businesses for you. Free for adults in Canada, the U.S., Australia and South Korea. Usage limits apply, and features vary by country.",
-  "Claude widgets (Anthropic): describe a phone widget and Claude builds it for your home screen. In beta on Pro, Max and Ultra plans, on iOS 26.4 or later and Android 12 or later.",
-  "Anime Studio (Higgsfield): turn a script, manga or idea into anime scenes up to 45 seconds long. Included on all paid Higgsfield plans, and each video uses credits.",
+  "GPT-Live-1.2 (OpenAI): point your phone camera at something or share your screen, and ChatGPT talks you through it live. Live video is on iOS and Android for Plus, Pro, Business and Enterprise plans.",
+  "Notetaker (Willow): transcribes and summarizes your meetings from your Mac, without a bot joining the call. The free plan has limited meeting notes. Get permission before you record.",
+  "Kling 4.5 Preview (Kling AI): describe a scene and get up to 45 seconds of video with sound. It is an early preview for Kling subscribers, ahead of the full release.",
 ];
 
 export const spoken = (t: string) => t.replace(/(\S+)\|(\S+)/g, "$1");
