@@ -22,75 +22,75 @@ export type Shot = { media: string; fit: "wide" | "tall"; focus?: string };
 export type Tool = { name: string; maker: string; what: string; source: string };
 export type Line = { text: string; tool?: number; tag?: string; shots: Shot[] };
 
-export const DATE = "2026-12-24";
+export const DATE = "2026-12-25";
 
 export const TOOLS: Tool[] = [
-  { name: "GPT-Live-1.2", maker: "OpenAI", what: "Lets ChatGPT see live", source: "https://openai.com/index/introducing-gpt-live-1-2/" },
-  { name: "Notetaker", maker: "Willow", what: "Writes meeting notes", source: "https://willowvoice.com/features/notetaker" },
-  { name: "Kling 4.5", maker: "Kling AI", what: "Makes video with sound", source: "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" },
+  { name: "Muse Video 2", maker: "Meta", what: "Makes and edits video", source: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" },
+  { name: "Dubbing v2.5", maker: "ElevenLabs", what: "Translates your videos", source: "https://elevenlabs.io/blog/eleven-dubbing-v2-5" },
+  { name: "Spin", maker: "Suno", what: "Shapes songs live", source: "https://suno.com/blog/start-a-spin-a-new-way-to-create-on-suno" },
 ];
 
-const OAI = "https://images.ctfassets.net/kftzwdyauwt9";
-const WILLOW = "https://framerusercontent.com/images";
+const META = "https://about.fb.com/wp-content/uploads/2026/12";
+const ELEVEN = "https://eleven-public-cdn.elevenlabs.io/payloadcms";
+const SUNO = "https://cdn.sanity.io/images/cl7b1q1i/production";
 
 /** file name in public/media -> official URL */
 export const MEDIA: Record<string, string> = {
-  "live-pancake.png": `${OAI}/4osVKegR4nNkF1FddAabQr/168a49dd286d8ea36f1b4c1c82117901/chatgpt-live-video-pancake-mix-poster.png?w=1920&q=80`,
-  "live-menu.png": `${OAI}/7gcpDWPl04xCXLSilyB2qD/83c4f73701f6114731d7d64e1d8af470/chatgpt-live-video-menu-translation-poster.png?w=1920&q=80`,
-  "live-share.png": `${OAI}/61CA0V3ADvoQf4I4AAfsbs/ec73e2daac47d1b7a392acea548fca82/chatgpt-voice-screen-sharing.png?w=1920&q=80`,
-  "willow-detect.png": `${WILLOW}/WBm7XnWpfwUfHEHjbN15AIZo.png`,
-  "willow-transcript.png": `${WILLOW}/WU2JxKoIgHtW8aV7saTEVIilw.png`,
-  "willow-ask.png": `${WILLOW}/OogRunMxPBxGo0iBoJ09iROxvI.png`,
-  "willow-summary.png": `${WILLOW}/Z0u7wTbzFJSuzR7yp0q9ac75Gk.png`,
-  "kling-cat.mp4": "https://static--17.klingai-cdn-aws.com/kling-blog/presigned_url/b44903b9-cde5-4ef4-93ad-e4b4e696ae36_kling_20261212_%E8%A7%86%E9%A2%91__MASTER__3_4689_0.mp4",
-  "kling-dragons.mp4": "https://static--67.klingai-cdn-aws.com/kling-blog/presigned_url/836811c0-01c3-4c53-89ef-7d933f0463d8_%E5%8F%8C%E9%BE%99%E6%96%97%E4%BA%89.mp4",
-  "kling-domino.mp4": "https://static-64.klingai-cdn-aws.com/kling-blog/presigned_url/3ca6be0e-e6ee-4b91-ae53-23c2eca67f1d_%E5%A4%9A%E7%B1%B3%E8%AF%BA%E9%AA%A8%E7%89%8C1080p.mp4",
+  "muse-make.mp4": `${META}/01_Carousel-01.mp4`,
+  "muse-edit.mp4": `${META}/01_Carousel-02.mp4`,
+  "muse-presets.mp4": `${META}/02_Carousel-03.mp4`,
+  "muse-story.mp4": `${META}/03_Carousel-02.mp4`,
+  "dub-title.png": `${ELEVEN}/z7j25syff0s-Blog-cover.webp`,
+  "dub-cover.png": `${ELEVEN}/jnquqtgfu4g-Triptych.webp`,
+  "dub-song.mp4": `${ELEVEN}/4xaaqydc39m-aloe-blacc-we-will-meet-again-silent.mp4`,
+  "spin-cover.png": `${SUNO}/b0988c97434c49a019b6e8c889add04617a09570-1920x1080.png`,
+  "spin-ingredients.png": `${SUNO}/b9175782400ed4c927545b4ba616a32c1bf1c65c-3200x1768.jpg`,
 };
 
 export const LINES: Line[] = [
   {
-    text: "Three|3 new AI tools just launched, and one lets ChatGPT see what you see.",
+    text: "Three|3 new AI tools just launched, and one can dub songs into other languages.",
     shots: [],
   },
   {
-    text: "One. GPT-Live one-point-two,|1.2, from OpenAI. Point your camera at something, and ChatGPT talks you through it live.",
+    text: "One. Muse Video Two,|2, from Meta. Describe a video and get clips with sound, up to thirty|30 seconds each.",
     tool: 0,
     shots: [
-      { media: "live-pancake.png", fit: "tall", focus: "50% 50%" },
-      { media: "live-share.png", fit: "wide" },
-      { media: "live-menu.png", fit: "tall", focus: "50% 50%" },
+      { media: "muse-make.mp4", fit: "tall" },
+      { media: "muse-story.mp4", fit: "tall" },
+      { media: "muse-edit.mp4", fit: "tall" },
     ],
   },
   {
-    text: "It can guide a recipe or translate a menu. Live video needs a Plus plan or higher.",
+    text: "Pick a moment and tell it what to change. It's free to start.",
     tool: 0,
-    tag: "Paid plans",
+    tag: "Free to start",
     shots: [
-      { media: "live-pancake.png", fit: "tall", focus: "50% 85%" },
-      { media: "live-menu.png", fit: "tall", focus: "50% 85%" },
-      { media: "live-share.png", fit: "wide" },
+      { media: "muse-edit.mp4", fit: "tall" },
+      { media: "muse-presets.mp4", fit: "tall" },
+      { media: "muse-make.mp4", fit: "tall" },
     ],
   },
   {
-    text: "Two. Notetaker, from Willow. It writes up your meetings without a bot joining the call. It's on Mac, with a limited free plan.",
+    text: "Two. Dubbing two-point-five,|v2.5, from ElevenLabs. It dubs your videos into over ninety|90 languages and keeps your voice recognizable. Free dubs are watermarked.",
     tool: 1,
     tag: "Free plan",
     shots: [
-      { media: "willow-detect.png", fit: "tall", focus: "50% 100%" },
-      { media: "willow-transcript.png", fit: "tall", focus: "50% 50%" },
-      { media: "willow-ask.png", fit: "tall", focus: "50% 100%" },
-      { media: "willow-summary.png", fit: "wide" },
+      { media: "dub-cover.png", fit: "wide" },
+      { media: "dub-song.mp4", fit: "tall", focus: "50% 50%" },
+      { media: "dub-title.png", fit: "wide" },
+      { media: "dub-song.mp4", fit: "wide" },
     ],
   },
   {
-    text: "Three. Kling four-point-five,|4.5, from Kling AI. Describe a scene and get up to forty-five|45 seconds of video with sound. It's a preview for subscribers.",
+    text: "Three. Spin, from Suno. Start with a mood, then swap the vocals or tempo in real time. It's on phones, on every plan.",
     tool: 2,
-    tag: "Paid preview",
+    tag: "Free plan",
     shots: [
-      { media: "kling-cat.mp4", fit: "wide" },
-      { media: "kling-dragons.mp4", fit: "wide" },
-      { media: "kling-domino.mp4", fit: "tall", focus: "60% 50%" },
-      { media: "kling-cat.mp4", fit: "tall", focus: "60% 50%" },
+      { media: "spin-cover.png", fit: "wide" },
+      { media: "spin-ingredients.png", fit: "tall", focus: "50% 50%" },
+      { media: "spin-cover.png", fit: "tall", focus: "50% 50%" },
+      { media: "spin-ingredients.png", fit: "wide" },
     ],
   },
   {
@@ -100,15 +100,15 @@ export const LINES: Line[] = [
 ];
 
 export const HOOK_TITLE = "3 new\nAI tools";
-export const HOOK_MEDIA = ["live-share.png", "willow-summary.png", "kling-cat.mp4"];
+export const HOOK_MEDIA = ["muse-story.mp4", "dub-cover.png", "spin-cover.png"];
 
-export const YT_TITLE = "3 New AI Tools You Can Try Now: GPT-Live-1.2, Willow Notetaker, Kling 4.5 Preview";
+export const YT_TITLE = "3 New AI Tools You Can Try Now: Muse Video 2, ElevenLabs Dubbing v2.5, Suno Spin";
 
 /** One sentence per tool, used in all captions. Same sourcing rule. */
 export const BLURBS = [
-  "GPT-Live-1.2 (OpenAI): point your phone camera at something or share your screen, and ChatGPT talks you through it live. Live video is on iOS and Android for Plus, Pro, Business and Enterprise plans.",
-  "Notetaker (Willow): transcribes and summarizes your meetings from your Mac, without a bot joining the call. The free plan has limited meeting notes. Get permission before you record.",
-  "Kling 4.5 Preview (Kling AI): describe a scene and get up to 45 seconds of video with sound. It is an early preview for Kling subscribers, ahead of the full release.",
+  "Muse Video 2 (Meta): ask Muse for a video and it makes clips with sound, up to 30 seconds each. Pick a moment to change and tell it what you want. Muse is free to start, with paid plans for heavier use. Features vary by country.",
+  "Dubbing v2.5 (ElevenLabs): translates your video into more than 90 languages while keeping the speaker recognizable, and it can dub songs too. Dubs on the free plan are watermarked. You need the rights to anything you upload.",
+  "Spin (Suno): start with a mood, genre or your own song, then swap the vocals, tempo or lyrics in real time. It is in the Suno app on iOS and Android, and every plan includes a monthly allowance.",
 ];
 
 export const spoken = (t: string) => t.replace(/(\S+)\|(\S+)/g, "$1");
